@@ -1,0 +1,1767 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KirMedia — Independent Production & Brand Studio</title>
+  <meta name="description" content="KirMedia is an independent studio for branded video, social systems, and original IP—built for decisive clients and serious collaborators." />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="KirMedia — Independent Production & Brand Studio" />
+  <meta property="og:description" content="Branded video, social systems, and original IP—built for decisive clients and serious collaborators." />
+  <meta property="og:type" content="website" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* =============================================================================
+      KIRMEDIA — “INDEX + DOSSIER” LAYOUT
+      - Unconventional structure: a sticky vertical index rail + content “dossier”
+      - Cinematic slate / newsroom-instrument vibe without being stereotypical “agency”
+      - No thumbnails required; uses type, motion, and layout tension instead
+    ============================================================================= */
+
+    :root{
+      --bg: #071225;
+      --ink: #f6f8fe;
+      --muted: rgba(246,248,254,.72);
+      --line: rgba(246,248,254,.14);
+
+      --surface: rgba(255,255,255,.05);
+      --surface-2: rgba(255,255,255,.07);
+      --surface-3: rgba(0,0,0,.22);
+
+      --accent: #35ce8d;
+      --accent-ink: #071225;
+
+      --warn: #ffd166;
+
+      --radius-xl: 22px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+
+      --shadow: 0 18px 60px rgba(0,0,0,.55);
+      --shadow-soft: 0 10px 28px rgba(0,0,0,.35);
+
+      --maxw: 1200px;
+
+      --s1: 8px;
+      --s1_5: 12px;
+      --s2: 16px;
+      --s3: 24px;
+      --s4: 32px;
+      --s5: 44px;
+      --s6: 64px;
+
+      --focus: 0 0 0 3px rgba(53,206,141,.42);
+
+      --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: "Inter Tight", ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+    }
+
+    *{ box-sizing: border-box; }
+    html, body{ height: 100%; }
+    body{
+      margin: 0;
+      font-family: var(--sans);
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.45;
+      letter-spacing: .01em;
+      overflow-x: hidden;
+    }
+
+    a{ color: inherit; }
+    a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible{
+      outline: none;
+      box-shadow: var(--focus);
+      border-radius: 10px;
+    }
+
+    .skip-link{
+      position: absolute;
+      left: -999px;
+      top: var(--s2);
+      z-index: 9999;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(0,0,0,.35);
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .skip-link:focus{ left: var(--s2); }
+
+    .wrap{
+      width: min(var(--maxw), calc(100% - (var(--s4) * 2)));
+      margin-inline: auto;
+    }
+
+    /* ===== Background treatment: grid + noise + soft beams ===== */
+    .bg{
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -2;
+      background:
+        radial-gradient(1200px 600px at 20% -10%, rgba(53,206,141,.16), transparent 60%),
+        radial-gradient(900px 500px at 90% 20%, rgba(255,209,102,.10), transparent 55%),
+        radial-gradient(800px 520px at 40% 110%, rgba(110,231,183,.10), transparent 55%),
+        linear-gradient(180deg, rgba(255,255,255,.05), transparent 55%);
+      opacity: 1;
+    }
+    .grid-overlay{
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background-image:
+        linear-gradient(to right, rgba(246,248,254,.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(246,248,254,.06) 1px, transparent 1px);
+      background-size: 46px 46px;
+      mask-image: radial-gradient(900px 600px at 40% 10%, black 35%, transparent 72%);
+      opacity: .55;
+    }
+    .noise{
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      opacity: .07;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+    }
+
+    /* ===== Layout: sticky index rail + dossier ===== */
+    .layout{
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: var(--s4);
+      align-items: start;
+      padding: var(--s4) 0 var(--s6);
+    }
+
+    /* ===== Index Rail ===== */
+    .rail{
+      position: sticky;
+      top: var(--s3);
+      align-self: start;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(0,0,0,.18));
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+
+    .rail-head{
+      padding: var(--s3);
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      gap: 10px;
+      background: rgba(0,0,0,.18);
+    }
+
+    .mark{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--s2);
+    }
+
+    .mark-left{
+      display: grid;
+      gap: 4px;
+      min-width: 0;
+    }
+    .rail-wordmark{
+      margin: 0;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      font-size: 18px;
+      line-height: 1.05;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .rail-sub{
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      font-family: var(--mono);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .status-dot{
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(53,206,141,.18);
+      flex: 0 0 auto;
+    }
+
+    .rail-actions{
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .btn{
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      text-decoration: none;
+      font-weight: 700;
+      user-select: none;
+      transition: transform 120ms ease, background 120ms ease, opacity 120ms ease, border-color 120ms ease;
+      white-space: nowrap;
+    }
+    .btn:active{ transform: translateY(1px); }
+
+    .btn-primary{
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+    .btn-primary:hover{ opacity: .92; }
+
+    .btn-ghost{
+      background: rgba(255,255,255,.06);
+      border-color: rgba(246,248,254,.16);
+      color: var(--ink);
+    }
+    .btn-ghost:hover{ background: rgba(255,255,255,.09); }
+
+    .rail-nav{
+      padding: var(--s2);
+      display: grid;
+      gap: 6px;
+    }
+
+    .rail-link{
+      display: grid;
+      grid-template-columns: 18px 1fr;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      text-decoration: none;
+      color: var(--ink);
+      transition: background 120ms ease, border-color 120ms ease, transform 120ms ease;
+    }
+    .rail-link:hover{
+      background: rgba(255,255,255,.06);
+      border-color: rgba(246,248,254,.12);
+      transform: translateY(-1px);
+    }
+    .rail-link[aria-current="true"]{
+      background: rgba(53,206,141,.12);
+      border-color: rgba(53,206,141,.28);
+    }
+    .rail-k{
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: .06em;
+    }
+    .rail-t{
+      font-weight: 750;
+      letter-spacing: -.01em;
+    }
+
+    .rail-foot{
+      padding: var(--s2) var(--s3) var(--s3);
+      border-top: 1px solid var(--line);
+      display: grid;
+      gap: 10px;
+      background: rgba(0,0,0,.18);
+    }
+
+    .ticker{
+      display: grid;
+      gap: 8px;
+    }
+    .ticker-label{
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .10em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .ticker-line{
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(53,206,141,.22);
+      background: rgba(53,206,141,.08);
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+    .ticker-move{
+      display: inline-block;
+      white-space: nowrap;
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: .06em;
+      color: rgba(246,248,254,.86);
+      animation: marquee 14s linear infinite;
+      will-change: transform;
+    }
+    @keyframes marquee{
+      0%{ transform: translateX(0%); }
+      100%{ transform: translateX(-50%); }
+    }
+
+    /* ===== Dossier (main content) ===== */
+    .dossier{
+      display: grid;
+      gap: var(--s4);
+    }
+
+    .panel{
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(0,0,0,.16));
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .panel::before{
+      content: "";
+      position: absolute;
+      inset: -2px;
+      background:
+        radial-gradient(600px 200px at 20% 0%, rgba(53,206,141,.14), transparent 55%),
+        radial-gradient(520px 220px at 85% 25%, rgba(255,209,102,.10), transparent 55%);
+      opacity: .75;
+      pointer-events: none;
+    }
+
+    .panel > *{ position: relative; }
+
+    .panel-head{
+      padding: var(--s5) var(--s5) var(--s4);
+      border-bottom: 1px solid rgba(246,248,254,.10);
+      background: rgba(0,0,0,.18);
+      display: grid;
+      gap: var(--s3);
+    }
+
+    .hero-grid{
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: var(--s4);
+      align-items: start;
+    }
+
+    .wordmark{
+      margin: 0;
+      font-weight: 950;
+      letter-spacing: -0.04em;
+      line-height: .93;
+      font-size: clamp(44px, 5.2vw, 76px);
+    }
+
+    .tagline{
+      margin: var(--s2) 0 0;
+      font-size: 18px;
+      font-weight: 700;
+      color: rgba(246,248,254,.92);
+      letter-spacing: -.01em;
+      max-width: 54ch;
+    }
+
+    .positioning{
+      margin: var(--s2) 0 0;
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 64ch;
+    }
+
+    .hero-actions{
+      margin-top: var(--s3);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .slate{
+      border: 1px solid rgba(246,248,254,.14);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(0,0,0,.22));
+      border-radius: var(--radius-xl);
+      padding: var(--s3);
+      display: grid;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .slate-top{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--s2);
+    }
+
+    .badge{
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(246,248,254,.16);
+      background: rgba(255,255,255,.06);
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .10em;
+      text-transform: uppercase;
+      width: fit-content;
+    }
+
+    .slate-time{
+      font-family: var(--mono);
+      color: rgba(246,248,254,.78);
+      font-size: 11px;
+      letter-spacing: .10em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .slate-title{
+      margin: 0;
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: -.02em;
+      line-height: 1.18;
+    }
+
+    .slate-desc{
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      max-width: 52ch;
+    }
+
+    .slate-actions{
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+      align-items: center;
+    }
+
+    .link{
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 120ms ease, opacity 120ms ease;
+    }
+    .link:hover{ border-color: currentColor; opacity: .92; }
+
+    .panel-body{
+      padding: var(--s4) var(--s5) var(--s5);
+      display: grid;
+      gap: var(--s4);
+    }
+
+    .section-head{
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--s2);
+    }
+    .kicker{
+      margin: 0;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .h2{
+      margin: 8px 0 0;
+      font-size: 22px;
+      font-weight: 950;
+      letter-spacing: -.02em;
+      line-height: 1.12;
+    }
+    .sub{
+      margin: 10px 0 0;
+      color: var(--muted);
+      max-width: 80ch;
+      font-size: 14px;
+    }
+
+    .rule{
+      height: 1px;
+      background: rgba(246,248,254,.12);
+      border: 0;
+      margin: 0;
+    }
+
+    /* ===== Doors: “folded cards” ===== */
+    .doors{
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--s2);
+    }
+    .door{
+      border: 1px solid rgba(246,248,254,.14);
+      border-radius: var(--radius-xl);
+      background: rgba(0,0,0,.20);
+      padding: var(--s3);
+      min-height: 190px;
+      display: grid;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 140ms ease, box-shadow 140ms ease, border-color 140ms ease;
+    }
+    .door::after{
+      content: "";
+      position: absolute;
+      inset: -2px;
+      background:
+        radial-gradient(420px 220px at 15% 10%, rgba(53,206,141,.14), transparent 60%),
+        radial-gradient(420px 220px at 85% 40%, rgba(255,209,102,.10), transparent 60%);
+      opacity: .55;
+      pointer-events: none;
+    }
+    .door > *{ position: relative; }
+    .door:hover{
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-soft);
+      border-color: rgba(53,206,141,.26);
+    }
+    .door-num{
+      font-family: var(--mono);
+      color: rgba(246,248,254,.70);
+      letter-spacing: .12em;
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+    .door-title{
+      margin: 0;
+      font-size: 18px;
+      font-weight: 950;
+      letter-spacing: -.02em;
+    }
+    .door-copy{
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      max-width: 46ch;
+    }
+    .door-cta{
+      margin-top: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 800;
+      border-bottom: 1px solid transparent;
+      width: fit-content;
+    }
+    .door-cta:hover{ border-color: currentColor; }
+    .door-cta::after{ content: "→"; opacity: .9; }
+
+    /* ===== Work: horizontal “film strip” with snap ===== */
+    .work-top{
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--s2);
+      margin-top: -6px;
+    }
+
+    .filters{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip{
+      appearance: none;
+      border: 1px solid rgba(246,248,254,.14);
+      background: rgba(255,255,255,.05);
+      color: var(--ink);
+      padding: 9px 12px;
+      border-radius: 999px;
+      font-weight: 750;
+      cursor: pointer;
+      transition: background 120ms ease, transform 120ms ease, border-color 120ms ease;
+      font-size: 13px;
+    }
+    .chip:hover{ background: rgba(255,255,255,.08); }
+    .chip:active{ transform: translateY(1px); }
+    .chip[aria-pressed="true"]{
+      background: rgba(53,206,141,.12);
+      border-color: rgba(53,206,141,.30);
+    }
+
+    .film{
+      border: 1px solid rgba(246,248,254,.12);
+      border-radius: var(--radius-xl);
+      background: rgba(0,0,0,.18);
+      padding: var(--s2);
+      overflow: auto hidden;
+      scroll-snap-type: x mandatory;
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(260px, 1fr);
+      gap: var(--s2);
+      -webkit-overflow-scrolling: touch;
+    }
+    .film::-webkit-scrollbar{ height: 10px; }
+    .film::-webkit-scrollbar-thumb{
+      background: rgba(246,248,254,.16);
+      border-radius: 999px;
+    }
+    .tile{
+      scroll-snap-align: start;
+      border: 1px solid rgba(246,248,254,.14);
+      border-radius: var(--radius-lg);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(0,0,0,.24));
+      padding: var(--s3);
+      min-height: 168px;
+      display: grid;
+      gap: 10px;
+      transition: transform 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+    }
+    .tile:hover{
+      transform: translateY(-2px);
+      border-color: rgba(53,206,141,.24);
+      box-shadow: var(--shadow-soft);
+    }
+    .tile a{
+      text-decoration: none;
+      display: grid;
+      gap: 10px;
+      height: 100%;
+    }
+    .tile-title{
+      margin: 0;
+      font-weight: 950;
+      letter-spacing: -.02em;
+      line-height: 1.12;
+      font-size: 16px;
+    }
+    .tile-meta{
+      margin: 0;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .10em;
+      text-transform: uppercase;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .tag{
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(246,248,254,.14);
+      color: rgba(246,248,254,.82);
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .10em;
+      text-transform: uppercase;
+      width: fit-content;
+    }
+    .tile[hidden]{ display: none; }
+
+    .work-status{
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* ===== Capabilities: “spec sheet” ===== */
+    .spec{
+      border: 1px solid rgba(246,248,254,.12);
+      border-radius: var(--radius-xl);
+      background: rgba(0,0,0,.18);
+      overflow: hidden;
+    }
+    .spec-head{
+      padding: var(--s3);
+      border-bottom: 1px solid rgba(246,248,254,.10);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--s2);
+    }
+    .spec-title{
+      margin: 0;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .spec-note{
+      margin: 0;
+      color: rgba(246,248,254,.86);
+      font-size: 13px;
+      max-width: 64ch;
+    }
+    .spec-grid{
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+    }
+    .spec-col{
+      padding: var(--s3);
+      border-top: 1px solid rgba(246,248,254,.08);
+    }
+    .spec-col + .spec-col{
+      border-left: 1px solid rgba(246,248,254,.08);
+    }
+    .spec-col h4{
+      margin: 0 0 10px;
+      font-weight: 950;
+      letter-spacing: -.01em;
+      font-size: 14px;
+    }
+    .spec-col ul{
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 8px;
+      color: rgba(246,248,254,.92);
+      font-weight: 650;
+      font-size: 13px;
+    }
+    .spec-col li{ color: rgba(246,248,254,.92); }
+
+    /* ===== Packages: accordion “rate card” ===== */
+    .rate{
+      display: grid;
+      gap: var(--s2);
+    }
+    details.pack{
+      border: 1px solid rgba(246,248,254,.14);
+      border-radius: var(--radius-xl);
+      background: rgba(0,0,0,.18);
+      overflow: hidden;
+      transition: border-color 140ms ease;
+    }
+    details.pack[open]{ border-color: rgba(53,206,141,.26); }
+    summary.pack-sum{
+      list-style: none;
+      cursor: pointer;
+      padding: var(--s3);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: var(--s2);
+      align-items: center;
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(0,0,0,.18));
+    }
+    summary.pack-sum::-webkit-details-marker{ display:none; }
+    .pack-left{
+      display: grid;
+      gap: 8px;
+      min-width: 0;
+    }
+    .pack-title{
+      margin: 0;
+      font-weight: 950;
+      letter-spacing: -.02em;
+      font-size: 16px;
+      line-height: 1.15;
+    }
+    .pack-desc{
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      max-width: 70ch;
+    }
+    .pack-right{
+      display: grid;
+      justify-items: end;
+      gap: 8px;
+      text-align: right;
+    }
+    .pack-for{
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .10em;
+      text-transform: uppercase;
+      color: rgba(246,248,254,.78);
+    }
+    .caret{
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid rgba(246,248,254,.16);
+      background: rgba(255,255,255,.06);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 160ms ease;
+      flex: 0 0 auto;
+    }
+    details[open] .caret{ transform: rotate(180deg); }
+    .pack-body{
+      padding: 0 var(--s3) var(--s3);
+      display: grid;
+      gap: var(--s2);
+    }
+    .pack-body .line{
+      height: 1px;
+      background: rgba(246,248,254,.10);
+      border: 0;
+      margin: 0;
+    }
+    .pack-list{
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 8px;
+      font-weight: 650;
+      color: rgba(246,248,254,.92);
+      font-size: 13px;
+    }
+    .pack-cta{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* ===== Originals + About cards ===== */
+    .cards{
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--s2);
+    }
+    .card{
+      border: 1px solid rgba(246,248,254,.14);
+      border-radius: var(--radius-xl);
+      background: rgba(0,0,0,.18);
+      padding: var(--s3);
+      min-height: 180px;
+      display: grid;
+      gap: 12px;
+    }
+    .card h3{
+      margin: 0;
+      font-weight: 950;
+      letter-spacing: -.02em;
+      font-size: 16px;
+    }
+    .card p{
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      max-width: 70ch;
+    }
+    .card .card-foot{
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--s2);
+      color: rgba(246,248,254,.84);
+    }
+
+    /* ===== Contact: console-like panel ===== */
+    .console{
+      border: 1px solid rgba(246,248,254,.14);
+      border-radius: var(--radius-xl);
+      background: rgba(0,0,0,.22);
+      overflow: hidden;
+    }
+    .console-top{
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(246,248,254,.10);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--s2);
+      background: rgba(0,0,0,.25);
+    }
+    .dots{
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .dot{
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(246,248,254,.18);
+      border: 1px solid rgba(246,248,254,.10);
+    }
+    .console-title{
+      margin: 0;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: rgba(246,248,254,.78);
+    }
+    .console-body{
+      padding: var(--s3);
+      display: grid;
+      gap: 12px;
+    }
+    .row{
+      display: grid;
+      grid-template-columns: 120px 1fr auto;
+      gap: 12px;
+      align-items: center;
+      padding: 12px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(246,248,254,.12);
+      background: rgba(255,255,255,.05);
+    }
+    .row kbd{
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: rgba(246,248,254,.72);
+      padding: 0;
+      border: 0;
+      background: transparent;
+    }
+    .row a{
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+    }
+    .row a:hover{ border-color: currentColor; }
+    .mini{
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .10em;
+      text-transform: uppercase;
+      color: rgba(246,248,254,.76);
+      border: 1px solid rgba(246,248,254,.16);
+      background: rgba(255,255,255,.06);
+      padding: 8px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 120ms ease, transform 120ms ease;
+      white-space: nowrap;
+    }
+    .mini:hover{ background: rgba(255,255,255,.09); }
+    .mini:active{ transform: translateY(1px); }
+
+    /* ===== Footer ===== */
+    footer{
+      padding: var(--s5) 0 var(--s6);
+      color: rgba(246,248,254,.78);
+    }
+    .footer-grid{
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: var(--s4);
+      border-top: 1px solid rgba(246,248,254,.12);
+      padding-top: var(--s4);
+    }
+    .foot-wordmark{
+      margin: 0;
+      font-weight: 950;
+      letter-spacing: -.02em;
+      color: var(--ink);
+      font-size: 18px;
+    }
+    .foot-small{
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      max-width: 64ch;
+    }
+    .foot-title{
+      margin: 0 0 12px;
+      font-family: var(--mono);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      font-size: 11px;
+      color: rgba(246,248,254,.72);
+    }
+    .foot-links{
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 10px;
+    }
+    .foot-links a{
+      text-decoration: none;
+      opacity: .92;
+    }
+    .foot-links a:hover{
+      opacity: 1;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* ===== Mobile: convert rail to a bottom index + drawer ===== */
+    .mobile-bar{
+      display: none;
+      position: fixed;
+      left: 0; right: 0; bottom: 12px;
+      z-index: 100;
+      padding: 0 12px;
+      pointer-events: none;
+    }
+    .mobile-pill{
+      pointer-events: auto;
+      margin: 0 auto;
+      width: min(720px, 100%);
+      border: 1px solid rgba(246,248,254,.14);
+      border-radius: 999px;
+      background: rgba(0,0,0,.55);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 6px;
+      padding: 8px;
+      box-shadow: var(--shadow-soft);
+    }
+    .mbtn{
+      appearance: none;
+      border: 1px solid transparent;
+      background: rgba(255,255,255,.06);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 10px 12px;
+      font-weight: 850;
+      cursor: pointer;
+      transition: background 120ms ease, transform 120ms ease, border-color 120ms ease;
+      font-size: 13px;
+    }
+    .mbtn:active{ transform: translateY(1px); }
+    .mbtn:hover{ background: rgba(255,255,255,.09); }
+    .mbtn.primary{
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    /* ===== Optional “spotlight” (subtle, non-gimmicky) ===== */
+    .spotlight{
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 20;
+      opacity: .0;
+      transition: opacity 220ms ease;
+      mix-blend-mode: screen;
+    }
+    .spotlight.on{ opacity: .12; }
+    .spotlight::before{
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(240px 240px at var(--mx, 50%) var(--my, 50%), rgba(53,206,141,.85), transparent 70%);
+      filter: blur(2px);
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 1000px){
+      .layout{ grid-template-columns: 1fr; }
+      .rail{ position: relative; top: 0; }
+    }
+
+    @media (max-width: 820px){
+      .wrap{ width: min(var(--maxw), calc(100% - (var(--s3) * 2))); }
+      .panel-head{ padding: var(--s4) var(--s3) var(--s3); }
+      .panel-body{ padding: var(--s3) var(--s3) var(--s4); }
+
+      .hero-grid{ grid-template-columns: 1fr; }
+      .doors{ grid-template-columns: 1fr; }
+      .cards{ grid-template-columns: 1fr; }
+
+      .spec-grid{ grid-template-columns: 1fr; }
+      .spec-col + .spec-col{ border-left: 0; }
+      .spec-col{ border-top: 1px solid rgba(246,248,254,.08); }
+
+      .row{ grid-template-columns: 1fr; align-items: start; gap: 8px; }
+    }
+
+    @media (max-width: 1000px){
+      /* When rail is no longer sticky, bring mobile bar back for fast nav */
+      .mobile-bar{ display: block; }
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      *{ scroll-behavior: auto !important; transition: none !important; }
+      .ticker-move{ animation: none !important; }
+      .tile:hover, .door:hover, .rail-link:hover{ transform: none !important; }
+      .spotlight{ display: none !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bg" aria-hidden="true"></div>
+  <div class="grid-overlay" aria-hidden="true"></div>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="spotlight" id="spotlight" aria-hidden="true"></div>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="wrap">
+    <div class="layout">
+      <!-- INDEX RAIL -->
+      <aside class="rail" aria-label="KirMedia index">
+        <div class="rail-head">
+          <div class="mark">
+            <div class="mark-left">
+              <p class="rail-wordmark">KirMedia</p>
+              <p class="rail-sub">Independent studio</p>
+            </div>
+            <span class="status-dot" aria-hidden="true"></span>
+          </div>
+
+          <div class="rail-actions" aria-label="Primary actions">
+            <a class="btn btn-primary" href="#contact">Book</a>
+            <a class="btn btn-ghost" href="#work">Work</a>
+          </div>
+        </div>
+
+        <nav class="rail-nav" aria-label="Sections">
+          <a class="rail-link" href="#top" data-spy="top"><span class="rail-k">01</span><span class="rail-t">Cover</span></a>
+          <a class="rail-link" href="#doors" data-spy="doors"><span class="rail-k">02</span><span class="rail-t">Doors</span></a>
+          <a class="rail-link" href="#work" data-spy="work"><span class="rail-k">03</span><span class="rail-t">Work</span></a>
+          <a class="rail-link" href="#studio" data-spy="studio"><span class="rail-k">04</span><span class="rail-t">Studio</span></a>
+          <a class="rail-link" href="#packages" data-spy="packages"><span class="rail-k">05</span><span class="rail-t">Packages</span></a>
+          <a class="rail-link" href="#originals" data-spy="originals"><span class="rail-k">06</span><span class="rail-t">Originals</span></a>
+          <a class="rail-link" href="#about" data-spy="about"><span class="rail-k">07</span><span class="rail-t">About</span></a>
+          <a class="rail-link" href="#contact" data-spy="contact"><span class="rail-k">08</span><span class="rail-t">Contact</span></a>
+        </nav>
+
+        <div class="rail-foot">
+          <div class="ticker" aria-label="Studio status">
+            <div class="ticker-label">Status</div>
+            <div class="ticker-line" role="status" aria-live="polite">
+              <span class="ticker-move">
+                NOW BOOKING — Q1–Q2 2026 shoots + brand packages in WNY — NOW BOOKING — Q1–Q2 2026 shoots + brand packages in WNY —
+              </span>
+            </div>
+          </div>
+          <p style="margin:0;color:var(--muted);font-size:12px;">
+            Services live under KirMedia. KirNews remains journalism-only.
+          </p>
+        </div>
+      </aside>
+
+      <!-- DOSSIER -->
+      <main class="dossier" id="main" aria-label="KirMedia content">
+        <!-- COVER -->
+        <section class="panel" id="top" aria-label="Cover">
+          <div class="panel-head">
+            <div class="hero-grid">
+              <div>
+                <h1 class="wordmark">KirMedia</h1>
+                <p class="tagline">Independent studio building modern content for a digital-first world.</p>
+                <p class="positioning">
+                  We are a curiosity-led media studio, turning strong questions into polished work at every stage of production.
+                </p>
+
+                <div class="hero-actions" aria-label="Primary paths">
+                  <a class="btn btn-primary" href="#contact">Book a call</a>
+                  <a class="btn btn-ghost" href="#work">View work</a>
+                  <a class="btn btn-ghost" href="#packages">Packages</a>
+                </div>
+              </div>
+
+              <!-- FEATURED SLATE -->
+              <article class="slate" aria-labelledby="featuredTitle">
+                <div class="slate-top">
+                  <span class="badge">Featured</span>
+                  <span class="slate-time" id="stamp">Updated —</span>
+                </div>
+
+                <h2 class="slate-title" id="featuredTitle">"Welcome to KirMedia: A 2026 Pitch"</h2>
+                <p class="slate-desc">Allow us to re-introduce ourselves.</p>
+
+                <div class="slate-actions">
+                  <a class="btn btn-primary" href="#reel">Watch Reel</a>
+                  <a class="link" href="#packages">See Packages</a>
+                </div>
+
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:2px;">
+                  <span class="tag">Brand</span>
+                  <span class="tag">Video</span>
+                  <span class="tag">Systems</span>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="panel-body" id="doors">
+            <div class="section-head">
+              <div>
+                <p class="kicker">02 — Doors</p>
+                <p class="h2">Three ways to engage.</p>
+                <p class="sub">Pick a door. Each one routes to a clear next step, not a generic pitch.</p>
+              </div>
+              <a class="link" href="#contact">Contact / Book</a>
+            </div>
+
+            <div class="doors" role="list" aria-label="Three doors">
+              <article class="door" role="listitem">
+                <div class="door-num">Door 01</div>
+                <h3 class="door-title">Studio.</h3>
+                <p class="door-copy">How we scope, shoot, package, and deliver—without drag or ambiguity.</p>
+                <a class="door-cta" href="#studio">Explore capabilities</a>
+              </article>
+
+              <article class="door" role="listitem">
+                <div class="door-num">Door 02</div>
+                <h3 class="door-title">Originals.</h3>
+                <p class="door-copy">In-house formats and IP—built to scale cross-platform as franchises.</p>
+                <a class="door-cta" href="#originals">See originals</a>
+              </article>
+
+              <article class="door" role="listitem">
+                <div class="door-num">Door 03</div>
+                <h3 class="door-title">Packages.</h3>
+                <p class="door-copy">Productized offerings for speed and clarity. Custom work still welcome.</p>
+                <a class="door-cta" href="#packages">Browse packages</a>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- WORK -->
+        <section class="panel" id="work" aria-label="Work">
+          <div class="panel-body">
+            <div class="section-head">
+              <div>
+                <p class="kicker">03 — Work</p>
+                <p class="h2">A film strip, not a grid.</p>
+                <p class="sub">A focused selection spanning branded video, social-first systems, and original formats.</p>
+              </div>
+              <p class="work-status" id="filterStatus" role="status" aria-live="polite">Showing: All</p>
+            </div>
+
+            <div class="work-top" aria-label="Work controls">
+              <div class="filters" role="toolbar" aria-label="Filter work by category">
+                <button class="chip" type="button" data-filter="All" aria-pressed="true">All</button>
+                <button class="chip" type="button" data-filter="Commercial" aria-pressed="false">Commercial</button>
+                <button class="chip" type="button" data-filter="Brand" aria-pressed="false">Brand</button>
+                <button class="chip" type="button" data-filter="Social" aria-pressed="false">Social</button>
+                <button class="chip" type="button" data-filter="Documentary" aria-pressed="false">Documentary</button>
+                <button class="chip" type="button" data-filter="Narrative" aria-pressed="false">Narrative</button>
+                <button class="chip" type="button" data-filter="Live" aria-pressed="false">Live</button>
+              </div>
+
+              <a class="link" href="#contact" aria-label="Contact KirMedia">Contact / Book</a>
+            </div>
+
+            <div class="film" aria-label="Work film strip">
+              <article class="tile" data-category="Brand">
+                <a href="#packages" aria-label="Open: NoTi Brand Consultancy">
+                  <span class="badge">Brand</span>
+                  <h3 class="tile-title">"NoTi" Brand Consultancy (2026)</h3>
+                  <p class="tile-meta"><span>Consultancy</span><span>System build</span></p>
+                </a>
+              </article>
+
+              <article class="tile" data-category="Commercial">
+                <a href="#packages" aria-label="Open: Renna Optical Sponsor Promo">
+                  <span class="badge">Commercial</span>
+                  <h3 class="tile-title">Renna Optical Sponsor Promo (2025)</h3>
+                  <p class="tile-meta"><span>Batch</span><span>Short-form</span></p>
+                </a>
+              </article>
+
+              <article class="tile" data-category="Commercial">
+                <a href="#packages" aria-label="Open: JFR Productions Sponsor Promo">
+                  <span class="badge">Commercial</span>
+                  <h3 class="tile-title">JFR Productions Sponsor Promo (2024)</h3>
+                  <p class="tile-meta"><span>Batch</span><span>Delivery</span></p>
+                </a>
+              </article>
+
+              <article class="tile" data-category="Documentary">
+                <a href="#originals" aria-label="Open: Windows XP at 20 documentary">
+                  <span class="badge">Documentary</span>
+                  <h3 class="tile-title">Windows XP at 20: A Documentary (2021)</h3>
+                  <p class="tile-meta"><span>Profile</span><span>Editorial</span></p>
+                </a>
+              </article>
+
+              <article class="tile" data-category="Narrative">
+                <a href="#originals" aria-label="Open: The Life and Death of Teletext">
+                  <span class="badge">Documentary</span>
+                  <h3 class="tile-title">The Life and Death of Teletext (2021)</h3>
+                  <p class="tile-meta"><span>Story</span><span>Format</span></p>
+                </a>
+              </article>
+
+              <article class="tile" data-category="Live">
+                <a href="#studio" aria-label="Open: KirNews production">
+                  <span class="badge">Live</span>
+                  <h3 class="tile-title">KirNews (2021–Present)</h3>
+                  <p class="tile-meta"><span>News</span><span>Production</span></p>
+                </a>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- STUDIO / CAPABILITIES -->
+        <section class="panel" id="studio" aria-label="Studio">
+          <div class="panel-body">
+            <div class="section-head">
+              <div>
+                <p class="kicker">04 — Studio</p>
+                <p class="h2">Capabilities, laid out like a spec sheet.</p>
+                <p class="sub">Bring us in at any stage. We can design the system or simply execute inside yours.</p>
+              </div>
+              <a class="link" href="#contact">Start a scope</a>
+            </div>
+
+            <div class="spec" aria-label="Capabilities spec sheet">
+              <div class="spec-head">
+                <p class="spec-title">Capabilities</p>
+                <p class="spec-note">From first cut to final, we deliver quality results every time.</p>
+              </div>
+
+              <div class="spec-grid">
+                <div class="spec-col">
+                  <h4>Strategy + Pre-Production</h4>
+                  <ul>
+                    <li>Creative strategy</li>
+                    <li>Concept + scripting</li>
+                    <li>Shot planning</li>
+                    <li>Production logistics</li>
+                  </ul>
+                </div>
+
+                <div class="spec-col">
+                  <h4>Production</h4>
+                  <ul>
+                    <li>Field production / ENG</li>
+                    <li>Audio capture</li>
+                    <li>Live coverage workflows</li>
+                    <li>On-location direction</li>
+                  </ul>
+                </div>
+
+                <div class="spec-col">
+                  <h4>Post + Delivery</h4>
+                  <ul>
+                    <li>Editing</li>
+                    <li>Motion graphics</li>
+                    <li>Sound design + color</li>
+                    <li>Social packaging + cutdowns</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PACKAGES -->
+        <section class="panel" id="packages" aria-label="Packages">
+          <div class="panel-body">
+            <div class="section-head">
+              <div>
+                <p class="kicker">05 — Packages</p>
+                <p class="h2">Productized offerings (fast, clear, repeatable).</p>
+                <p class="sub">Click to expand. If you’re unsure, send your goal + deadline + platform (IG / YT / web) and we’ll route you.</p>
+              </div>
+              <a class="link" href="#contact">Request a package</a>
+            </div>
+
+            <div class="rate" aria-label="Package accordion">
+              <details class="pack">
+                <summary class="pack-sum">
+                  <div class="pack-left">
+                    <span class="badge">Brand</span>
+                    <p class="pack-title">Brand Identity Package</p>
+                    <p class="pack-desc">A clear foundation you can deploy immediately.</p>
+                  </div>
+                  <div class="pack-right">
+                    <span class="pack-for">Best for: new brands</span>
+                    <span class="caret" aria-hidden="true">▼</span>
+                  </div>
+                </summary>
+                <div class="pack-body">
+                  <hr class="line">
+                  <ul class="pack-list">
+                    <li>Logo mark + wordmark system</li>
+                    <li>Palette + type hierarchy</li>
+                    <li>Mini style guide (handoff-ready)</li>
+                  </ul>
+                  <div class="pack-cta">
+                    <span>Custom extensions available (templates, motion, rollout).</span>
+                    <a class="btn btn-primary" href="#contact">Request</a>
+                  </div>
+                </div>
+              </details>
+
+              <details class="pack">
+                <summary class="pack-sum">
+                  <div class="pack-left">
+                    <span class="badge">Social</span>
+                    <p class="pack-title">Social Media Starter Kit</p>
+                    <p class="pack-desc">Set up a clean, consistent presence and ship your first month online.</p>
+                  </div>
+                  <div class="pack-right">
+                    <span class="pack-for">Best for: local businesses</span>
+                    <span class="caret" aria-hidden="true">▼</span>
+                  </div>
+                </summary>
+                <div class="pack-body">
+                  <hr class="line">
+                  <ul class="pack-list">
+                    <li>Profile + grid system setup</li>
+                    <li>1 month of launch-ready posts</li>
+                    <li>Templates for ongoing production</li>
+                  </ul>
+                  <div class="pack-cta">
+                    <span>Optional: short-form video add-on.</span>
+                    <a class="btn btn-primary" href="#contact">Request</a>
+                  </div>
+                </div>
+              </details>
+
+              <details class="pack">
+                <summary class="pack-sum">
+                  <div class="pack-left">
+                    <span class="badge">Video</span>
+                    <p class="pack-title">Short-Form Video Batch</p>
+                    <p class="pack-desc">Capture once, ship multiple—built for modern attention spans.</p>
+                  </div>
+                  <div class="pack-right">
+                    <span class="pack-for">Best for: promos + launches</span>
+                    <span class="caret" aria-hidden="true">▼</span>
+                  </div>
+                </summary>
+                <div class="pack-body">
+                  <hr class="line">
+                  <ul class="pack-list">
+                    <li>One shoot session (scoped)</li>
+                    <li>Batch edit + delivery</li>
+                    <li>Cutdowns optimized for platforms</li>
+                  </ul>
+                  <div class="pack-cta">
+                    <span>Designed for repeat engagement, not one-off posts.</span>
+                    <a class="btn btn-primary" href="#contact">Request</a>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+        </section>
+
+        <!-- ORIGINALS -->
+        <section class="panel" id="originals" aria-label="Originals">
+          <div class="panel-body">
+            <div class="section-head">
+              <div>
+                <p class="kicker">06 — Originals</p>
+                <p class="h2">IP designed to scale.</p>
+                <p class="sub">Original series and formats developed under KirMedia as IP, built to scale cross-platform as standalone franchises.</p>
+              </div>
+              <a class="link" href="#contact">Collaborate</a>
+            </div>
+
+            <div class="cards" aria-label="Originals cards">
+              <article class="card">
+                <span class="badge">IP</span>
+                <h3>re:Connect//</h3>
+                <p>A crossmedia story: ReConnect is an original sci-fi drama about identity, power, and the stories we inherit. Details coming soon.</p>
+                <div class="card-foot">
+                  <span class="tag">In development</span>
+                  <a class="link" href="#contact">Inquire</a>
+                </div>
+              </article>
+
+              <article class="card">
+                <span class="badge">Show</span>
+                <h3>The Core Idea</h3>
+                <p>Hosted by Edvardi Jackson, the show explores the issues that matter: global, local, and personal, through insight, perspective, and solutions.</p>
+                <div class="card-foot">
+                  <span class="tag">Interview / talk</span>
+                  <a class="link" href="#contact">Inquire</a>
+                </div>
+              </article>
+
+              <article class="card">
+                <span class="badge">Show</span>
+                <h3>Straight Shot</h3>
+                <p>A gameshow-style format designed for short, shareable segments and scalable production. Production in-progress.</p>
+                <div class="card-foot">
+                  <span class="tag">In development</span>
+                  <a class="link" href="#contact">Inquire</a>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section class="panel" id="about" aria-label="About KirMedia">
+          <div class="panel-body">
+            <div class="section-head">
+              <div>
+                <p class="kicker">07 — About</p>
+                <p class="h2">Curiosity, operationalized.</p>
+                <p class="sub">
+                  KirMedia is an independent media company driven by curiosity. We believe everything starts with a question, and we hold ourselves responsible for asking them in everything we do. By asking these questions, we hope to drive innovation and ensure that every story, project, and decision we make is guided by curiosity and a commitment to authenticity.
+                </p>
+              </div>
+            </div>
+
+            <div class="cards" aria-label="About cards">
+              <article class="card">
+                <span class="badge">Operating Model</span>
+                <h3>Creative first, company second.</h3>
+                <p>Our vision is to extend our work of pure-creativity across all mediums, including those that are up-and-coming.</p>
+              </article>
+
+              <article class="card">
+                <span class="badge">Community</span>
+                <h3>Paying it forward.</h3>
+                <p>Most of our work is available under a Creative Commons-adjacent license, allowing people to use our content in ways that are transformative and unique.</p>
+              </article>
+
+              <article class="card">
+                <span class="badge">The Future</span>
+                <h3>Entertainment, music and more.</h3>
+                <p>KirMedia hopes to expand in places well past news, and into entertainment.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section class="panel" id="contact" aria-label="Contact">
+          <div class="panel-body">
+            <div class="section-head">
+              <div>
+                <p class="kicker">08 — Contact</p>
+                <p class="h2">Send the brief. We’ll route it.</p>
+                <p class="sub">For availability, budgets, and collaborations—send a note or book a short call.</p>
+              </div>
+            </div>
+
+            <div class="console" aria-label="Contact console">
+              <div class="console-top">
+                <div class="dots" aria-hidden="true">
+                  <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                </div>
+                <p class="console-title">KirMedia / Contact</p>
+                <span class="tag" aria-hidden="true">Ready</span>
+              </div>
+
+              <div class="console-body">
+                <div class="row">
+                  <kbd>Email</kbd>
+                  <a class="link" href="mailto:hello@kirmedia.net" id="emailLink">hello@kirmedia.net</a>
+                  <button class="mini" type="button" id="copyEmail">Copy</button>
+                </div>
+
+                <div class="row" id="bookRow">
+                  <kbd>Book</kbd>
+                  <a class="link" href="https://www.calendly.com/kirmedia" id="bookLink">Scheduling Link</a>
+                  <a class="mini" href="https://www.calendly.com/kirmedia">Open</a>
+                </div>
+
+                <p style="margin:0;color:var(--muted);font-size:13px;">
+                  If you’re not sure which package fits: describe your goal, deadline, and platform (IG / YT / web). We’ll pick the right option for you.
+                </p>
+
+                <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                  <a class="btn btn-primary" href="mailto:hello@kirmedia.net?subject=KirMedia%20Inquiry&body=Goal%3A%20%0ADeadline%3A%20%0APlatform%3A%20(IG%20%2F%20YT%20%2F%20Web)%0ABudget%20range%3A%20%0ALinks%20(optional)%3A%20">Email with template</a>
+                  <a class="btn btn-ghost" href="#top">Back to cover</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <footer aria-label="Footer">
+          <div class="footer-grid">
+            <div>
+              <p class="foot-wordmark">KirMedia</p>
+              <p class="foot-small">
+                Independent production and brand studio. Services + originals, with a newsroom legacy through KirNews.
+                <br><span style="opacity:.95;">Legal entity: The KirCompany, LLC.</span>
+                <br><span style="opacity:.75;">© <span id="year"></span> KirMedia</span>
+              </p>
+            </div>
+
+            <div>
+              <p class="foot-title">Sitemap</p>
+              <ul class="foot-links">
+                <li><a href="#work">Work</a></li>
+                <li><a href="#studio">Studio</a></li>
+                <li><a href="#packages">Packages</a></li>
+                <li><a href="#originals">Originals</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <p class="foot-title">Social</p>
+              <ul class="foot-links">
+                <li><a href="https://www.instagram.com/kirnetwork/#">Instagram</a></li>
+                <li><a href="https://www.youtube.com/@KirChannel24">YouTube</a></li>
+                <li><a href="https://x.com/kirnetworks">X</a></li>
+              </ul>
+            </div>
+          </div>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile quick actions -->
+  <div class="mobile-bar" aria-label="Mobile quick actions">
+    <div class="mobile-pill">
+      <button class="mbtn" type="button" data-jump="#work">Work</button>
+      <button class="mbtn" type="button" data-jump="#packages">Packages</button>
+      <button class="mbtn primary" type="button" data-jump="#contact">Book</button>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      // ===== Footer year + "Updated" stamp =====
+      const y = document.getElementById('year');
+      if (y) y.textContent = new Date().getFullYear();
+
+      const stamp = document.getElementById('stamp');
+      if (stamp){
+        const d = new Date();
+        const opts = { year: 'numeric', month: 'short', day: '2-digit' };
+        stamp.textContent = "Updated — " + d.toLocaleDateString(undefined, opts);
+      }
+
+      // ===== Work filtering =====
+      const filterButtons = Array.from(document.querySelectorAll('.chip'));
+      const tiles = Array.from(document.querySelectorAll('.tile'));
+      const status = document.getElementById('filterStatus');
+
+      function applyFilter(filter){
+        let count = 0;
+        tiles.forEach(t => {
+          const cat = t.getAttribute('data-category');
+          const show = (filter === 'All') || (cat === filter);
+          t.hidden = !show;
+          if (show) count++;
+        });
+        if (status) status.textContent = "Showing: " + filter + " (" + count + ")";
+      }
+
+      filterButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-filter') || 'All';
+          filterButtons.forEach(b => b.setAttribute('aria-pressed', (b === btn) ? "true" : "false"));
+          applyFilter(filter);
+        });
+      });
+
+      applyFilter('All');
+
+      // ===== Index rail: scroll spy =====
+      const spyLinks = Array.from(document.querySelectorAll('.rail-link[data-spy]'));
+      const ids = spyLinks.map(a => a.getAttribute('href')).filter(Boolean);
+      const sections = ids.map(h => document.querySelector(h)).filter(Boolean);
+
+      function setCurrent(id){
+        spyLinks.forEach(a => {
+          a.setAttribute('aria-current', a.getAttribute('href') === "#" + id ? "true" : "false");
+        });
+      }
+
+      if (sections.length){
+        const io = new IntersectionObserver((entries) => {
+          const visible = entries
+            .filter(e => e.isIntersecting)
+            .sort((a,b) => (b.intersectionRatio - a.intersectionRatio))[0];
+          if (visible && visible.target && visible.target.id) setCurrent(visible.target.id);
+        }, { root: null, threshold: [0.22, 0.35, 0.5] });
+
+        sections.forEach(s => io.observe(s));
+      }
+
+      // ===== Mobile pill jumps =====
+      const jumpers = Array.from(document.querySelectorAll('[data-jump]'));
+      jumpers.forEach(b => {
+        b.addEventListener('click', () => {
+          const sel = b.getAttribute('data-jump');
+          const el = sel ? document.querySelector(sel) : null;
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      // ===== Copy email =====
+      const copyBtn = document.getElementById('copyEmail');
+      const emailLink = document.getElementById('emailLink');
+
+      if (copyBtn && emailLink){
+        copyBtn.addEventListener('click', async () => {
+          const email = (emailLink.textContent || "").trim();
+          try{
+            await navigator.clipboard.writeText(email);
+            copyBtn.textContent = "Copied";
+            setTimeout(() => copyBtn.textContent = "Copy", 1200);
+          }catch(e){
+            copyBtn.textContent = "Select";
+            setTimeout(() => copyBtn.textContent = "Copy", 1200);
+          }
+        });
+      }
+
+      // ===== Subtle spotlight (desktop only, respects reduced motion) =====
+      const prefersReduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const hasCoarsePointer = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+      const spot = document.getElementById('spotlight');
+
+      if (!prefersReduce && !hasCoarsePointer && spot){
+        let on = false;
+        const turnOn = () => { if (!on){ spot.classList.add('on'); on = true; } };
+        const turnOff = () => { if (on){ spot.classList.remove('on'); on = false; } };
+
+        window.addEventListener('mousemove', (e) => {
+          const mx = (e.clientX / window.innerWidth) * 100;
+          const my = (e.clientY / window.innerHeight) * 100;
+          spot.style.setProperty('--mx', mx + '%');
+          spot.style.setProperty('--my', my + '%');
+          turnOn();
+        }, { passive: true });
+
+        window.addEventListener('mouseleave', turnOff);
+      }
+
+      // ===== Accordion behavior: keep one package open (optional) =====
+      const packs = Array.from(document.querySelectorAll('details.pack'));
+      packs.forEach(p => {
+        p.addEventListener('toggle', () => {
+          if (!p.open) return;
+          packs.forEach(other => { if (other !== p) other.open = false; });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
